@@ -130,13 +130,13 @@ $products = [
 
 <!-- SERVICIOS -->
 <section class="reveal-section w-full bg-surface py-24 text-on-surface" data-section="servicios" id="servicios">
-  <div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop flex flex-col gap-space-xl">
-    <div class="max-w-3xl reveal-item"><span class="font-label-mono text-label-mono text-primary font-bold uppercase tracking-widest block mb-2">Servicios</span><h2 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Conozca sobre nuestros Servicios de alto nivel.</h2></div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+  <div class="dms-services-shell max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop flex flex-col gap-space-xl">
+    <div class="dms-services-heading max-w-3xl reveal-item"><span class="font-label-mono text-label-mono text-primary font-bold uppercase tracking-widest block mb-2">Servicios</span><h2 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Conozca sobre nuestros Servicios de alto nivel.</h2></div>
+    <div class="dms-services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
       <?php foreach ($services as $service) : ?>
-      <article class="reveal-item group p-space-lg rounded-lg bg-surface-canvas shadow-sm hover:shadow-md transition-all duration-300 flex flex-col gap-space-sm">
-        <div class="w-12 h-12 rounded bg-surface-subtle group-hover:bg-primary-container/10 flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-primary text-[24px]"><?php echo esc_html($service['icon']); ?></span></div>
-        <h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors"><?php echo esc_html($service['title']); ?></h3>
+      <article class="dms-service-card reveal-item flex flex-col">
+        <div class="dms-service-icon" aria-hidden="true"><span class="material-symbols-outlined text-primary text-[24px]"><?php echo esc_html($service['icon']); ?></span></div>
+        <h3 class="font-headline-md text-headline-md text-on-surface"><?php echo esc_html($service['title']); ?></h3>
         <p class="font-body-sm text-body-sm text-secondary leading-relaxed"><?php echo esc_html($service['text']); ?></p>
       </article>
       <?php endforeach; ?>
