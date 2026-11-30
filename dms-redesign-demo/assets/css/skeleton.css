@@ -1,0 +1,56 @@
+/* DMS: carga skeleton breve, sin bloqueo de navegación ni tiempos artificiales */
+.dms-skeleton{display:none}
+html.dms-skeleton-loading .dms-skeleton{display:block;position:fixed;inset:0;z-index:2147482000;pointer-events:none;overflow:hidden;background:#0b0e13}
+.dms-skeleton__container{max-width:1440px;margin:0 auto;width:100%;padding:0 clamp(16px,6vw,72px)}
+.dms-skeleton__header{height:80px;background:#f6f7f8}
+.dms-skeleton__header .dms-skeleton__container{height:100%;display:flex;align-items:center;justify-content:space-between}
+.dms-skeleton__bar{display:block;border-radius:5px;background:linear-gradient(105deg,#dbe0e5 8%,#f1f2f5 26%,#dbe0e5 45%);background-size:250% 100%;animation:dmsSkeletonShimmer 1.6s linear infinite}
+.dms-skeleton__logo{width:106px;height:42px}
+.dms-skeleton__nav{display:flex;align-items:center;gap:24px}
+.dms-skeleton__nav .dms-skeleton__bar{width:68px;height:12px}
+.dms-skeleton__hero{height:calc(100svh - 80px);min-height:430px;background:linear-gradient(110deg,#080b11 8%,#121923 64%,#1d222c 100%)}
+.dms-skeleton__hero-inner{height:100%;display:grid;grid-template-columns:1fr .75fr;align-items:center;gap:5vw}
+.dms-skeleton__copy{display:flex;flex-direction:column;gap:18px;max-width:580px}
+.dms-skeleton__copy .dms-skeleton__bar{background:linear-gradient(100deg,#303946 5%,#465363 26%,#303946 45%);background-size:220% 100%}
+.dms-skeleton__eyebrow{height:11px;width:42%;margin-bottom:8px}
+.dms-skeleton__title{width:94%;height:44px;border-radius:7px}
+.dms-skeleton__title--short{width:66%}
+.dms-skeleton__subtitle{width:83%;height:16px;margin-top:13px}
+.dms-skeleton__cta{width:230px;height:48px;margin-top:14px}
+.dms-skeleton__visual{width:100%;aspect-ratio:1.15;max-height:60vh;border-radius:10px;position:relative;overflow:hidden;opacity:.46;background:linear-gradient(130deg,#252b36,#131a25 75%)}
+.dms-skeleton__visual-grid{display:block;position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,#37404d 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#37404d 50%,transparent 50.5%)}
+@keyframes dmsSkeletonShimmer{to{background-position:-220% 0}}
+html.dms-skeleton-leaving .dms-skeleton{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+html.dms-skeleton-loading .dms-shared-header,
+html.dms-skeleton-loading #inicio .hero-intro,
+html.dms-skeleton-loading #inicio .hero-dots--fixed{opacity:0;transform:translateY(14px)}
+html.dms-skeleton-leaving .dms-shared-header,
+html.dms-skeleton-leaving #inicio .hero-intro,
+html.dms-skeleton-leaving #inicio .hero-dots--fixed{opacity:1!important;transform:translateY(0);transition:opacity .62s ease,transform .62s ease}
+html.dms-skeleton-leaving #inicio .hero-intro{transition-delay:.12s}
+html.dms-skeleton-leaving #inicio .hero-dots--fixed{transition-delay:.25s}
+/* Un <picture> debe tener dimensión propia; el CSS original v22 oculta el segundo slide en móvil */
+.hero-section .hero-carousel-media>picture{position:absolute;inset:0;display:block;pointer-events:none}
+@media(max-width:767px){
+ .dms-skeleton__nav{display:none}
+ .dms-skeleton__header{height:72px}
+ .dms-skeleton__hero{height:calc(100svh - 72px)}
+ .dms-skeleton__hero-inner{display:block;padding-top:clamp(85px,17vh,170px)}
+ .dms-skeleton__title{height:35px}
+ .dms-skeleton__copy{gap:14px}
+ .dms-skeleton__visual{display:none}
+ .hero-section .hero-clients-picture{display:block!important}
+ .hero-section .hero-dots--fixed{display:flex!important}
+ .hero-section .hero-slide[data-slide="0"],
+ .hero-section .hero-slide[data-slide="1"]{display:block!important;visibility:visible!important;pointer-events:none}
+ .hero-section .hero-slide[data-slide="0"]{opacity:0!important;transform:scale(1.015)!important}
+ .hero-section .hero-slide[data-slide="0"].is-active{opacity:1!important;transform:scale(1.03)!important}
+ .hero-section .hero-slide[data-slide="1"]{opacity:0!important;top:80px;bottom:auto;height:calc(100% - 80px);padding:8px 8px 48px;object-fit:contain;object-position:center;background:#fff}
+ .hero-section .hero-slide[data-slide="1"].is-active{opacity:1!important}
+ .hero-section.showing-clients .hero-carousel-media{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+ .dms-skeleton__bar{animation:none}
+ html.dms-skeleton-loading .dms-skeleton,html.dms-skeleton-leaving .dms-skeleton{display:none!important}
+ html.dms-skeleton-loading .dms-shared-header,html.dms-skeleton-loading #inicio .hero-intro,html.dms-skeleton-loading #inicio .hero-dots--fixed{opacity:1!important;transform:none!important}
+}
