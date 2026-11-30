@@ -2793,3 +2793,28 @@ html.dms-scroll-ready .dms-scroll-item.dms-scroll-shown:not(.dms-scroll-instant)
 #soluciones #ind-desc {
   color: #dedede;
 }
+
+/* DMS v22 — match Soluciones with the dark Home Novedades block. */
+#novedades.featured-news-section {
+  background-color: #282828;
+  color: #f5f5f5;
+}
+#novedades.featured-news-section > div > .reveal-item > div > .text-primary,
+#novedades.featured-news-section > div > .reveal-item > a {
+  color: #ff858b;
+}
+#novedades.featured-news-section > div > .reveal-item > div > h2 {
+  color: #ffffff;
+}
+#novedades.featured-news-section > div > .reveal-item > a:hover {
+  color: #ffb0b4;
+}
+#novedades.featured-news-section > div > .reveal-item > a:focus-visible {
+  outline: 2px solid #ff858b;
+  outline-offset: 4px;
+}
+#novedades.featured-news-section > div > .bg-surface-subtle {
+  background-color: #323232;
+  border: 1px solid #494949;
+  color: #dedede;
+}
