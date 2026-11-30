@@ -1,22 +1,66 @@
-# Página DMS — desarrollo por etapas
+# Página DMS — desarrollo local (base v22)
 
-**Base:** versión 22 del plugin \`dms-redesign-demo\` proporcionada por DMS; no se mezclan rediseños posteriores. El objetivo es revisar cada sección con un ZIP ejecutable en Windows antes de empaquetar el plugin final de WordPress.
+Repositorio de desarrollo del rediseño de **Digital Management Systems**. La fuente original es el plugin WordPress `dms-redesign-demo-v22(3).zip`, sin mezclar los rediseños posteriores.
 
-## Etapa 2 actual: skeleton y carrusel móvil
+## Para probar en Windows
 
-- Se **eliminó** la introducción de video y su bloqueo de desplazamiento.
-- El primer slide abre directamente con las imágenes proporcionadas para escritorio y móvil.
-- El slide de clientes vuelve a mostrarse en móvil (la CSS original v22 escondía el segundo slide).
-- El segundo slide utiliza la foto de clientes original en escritorio y la versión vertical exacta proporcionada por el usuario en móvil, sin alterar marcas.
-- Un skeleton breve ocupa únicamente la fase de carga inicial y se desvanece conforme termina la carga del primer hero y las fuentes (tope aproximado 1,9 s).
-- No se inventa ni sustituye texto del sitio. Todas las páginas interiores, publicaciones, Contact Form 7 y login conservan su lógica.
+**Requisitos:** Git y, de preferencia, Python 3. PHP y WordPress no son necesarios para la vista previa.
 
-### Archivos de esta etapa
+1. Clona la rama de trabajo una vez (cuando los archivos completos se hayan subido):
 
-- \`dms-redesign-demo/assets/js/skeleton.js\`
-- \`dms-redesign-demo/assets/css/skeleton.css\`
-- \`etapa-02/INTEGRACION.md\`
+   ```powershell
+   git clone -b feat/etapa-1-intro-video-v22 https://github.com/Andri-Almengor/Pagina-DMS.git
+   cd Pagina-DMS
+   ```
 
-**Contenido completo para PC:** el ZIP \`DMS-Etapa-2-Skeleton-Clientes-Movil-Local.zip\` entregado en ChatGPT contiene el plugin PHP v22 modificado, copia íntegra de las imágenes aportadas, vista estática local y respaldo de v22. Los binarios y la plantilla v22 completa todavía no se han versionado dentro de este repositorio; la implementación comprobable de la etapa está en el ZIP.
+2. Haz doble clic en `INICIAR-DMS-LOCAL.bat` o ejecuta `python -m http.server 8765 --directory vista-local` y visita <http://127.0.0.1:8765/>.
+3. Para recibir nuevos cambios, ejecuta `ACTUALIZAR-DMS.bat` o:
 
-**Estado:** PR en borrador, sin modificar \`main\` ni producción. El WordPress instalable se entregará al terminar todas las etapas del rediseño.
+   ```powershell
+   git pull --ff-only
+   ```
+
+El servidor local puede permanecer abierto durante un `git pull`: actualiza el navegador con **Ctrl+F5** para forzar los recursos nuevos.
+
+> **Diferencias importantes:** `vista-local/` es una maqueta estática de la portada con contenido de ejemplo. `dms-redesign-demo/` contiene el plugin PHP real, sus plantillas interiores, enlaces WordPress, publicaciones dinámicas y Contact Form 7. Para validar esos flujos se necesita un WordPress local o staging. La maqueta no simula esos servicios reales.
+
+## Estado de esta etapa
+
+- Primer slide: imagen real `header-home.webp` en escritorio **y** móvil, sin video de introducción.
+- Segundo slide: imagen original de clientes en escritorio y `clientes-mobile.webp` original en móviles.
+- Carga: skeleton de transición; desaparece cuando cargan recursos esenciales o en un tiempo máximo.
+- Otros textos y secciones del plugin: se mantienen exactamente como la versión 22.
+
+## Organización
+
+```text
+Pagina-DMS/
+  dms-redesign-demo/             # Plugin WordPress original v22 y cambios incrementales
+    dms-redesign-demo.php
+    templates/
+    assets/css/
+    assets/js/
+    assets/images/
+  vista-local/                    # Vista HTML + recursos autocontenidos para PC
+    index.html
+    assets/
+  scripts/                       # Comprobaciones y herramientas de desarrollo
+  INICIAR-DMS-LOCAL.bat          # Abrir entorno local
+  ACTUALIZAR-DMS.bat             # git pull + abrir sitio
+  .gitignore
+  README.md
+```
+
+## Actualizaciones desde GitHub
+
+Este repositorio contiene directamente el código completo, las imágenes y la vista previa. No necesitas descargar ni reemplazar ZIP en cada versión: después de clonar la rama indicada, basta con `git pull --ff-only` o `ACTUALIZAR-DMS.bat`.
+
+**Importante:** mientras se revisa el diseño, trabajamos en la rama `feat/etapa-1-intro-video-v22` y su PR. Cuando se aprueben todas las etapas, se podrá fusionar a `main` y generar el ZIP instalable de WordPress.
+
+## Revisión rápida
+
+Ejecuta `python scripts/verificar_proyecto.py`. Comprueba archivos, recursos y rutas locales sin tocar WordPress ni producción.
+
+## Próximas etapas
+
+Cada ajuste se hará en una rama/PR hasta que apruebes el diseño. El ZIP para producción de WordPress se generará al terminar todos los cambios.

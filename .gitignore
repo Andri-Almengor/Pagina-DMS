@@ -1,0 +1,13 @@
+# Evitar archivos temporales y copias locales; sí versionar fotografías y vista previa
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.log
+*.bak
+.env
+node_modules/
+vendor/
+.venv/
+qa/
+local-test-results/

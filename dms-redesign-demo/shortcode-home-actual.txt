@@ -1,0 +1,1 @@
+[stm_news loop="size:4|order_by:date|post_type:post" posts_per_row="4"]

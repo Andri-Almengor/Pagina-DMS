@@ -26,5 +26,5 @@
   const fontReady = document.fonts?.ready || Promise.resolve();
   const guard = new Promise(resolve => window.setTimeout(resolve, 1900));
   Promise.race([Promise.all([imageReady, fontReady]), guard]).then(() => requestAnimationFrame(stop));
-  window.addEventListener('pageshow', stop, { once: true });
+  window.addEventListener('pageshow', event => { if (event.persisted) stop(); });
 })();
