@@ -3324,3 +3324,17 @@ html.dms-scroll-ready .dms-scroll-item.dms-scroll-shown:not(.dms-scroll-instant)
   .dms-interior-main .dms-news-card:hover .dms-news-card__media img,
   .dms-interior-main .dms-news-editorial-card:hover .dms-news-editorial-card__media img { transform: none !important; }
 }
+
+/* Keep the extra navigation item on one line and accessible on short screens. */
+.dms-shared-header .dms-interior-nav a { white-space: nowrap; }
+@media (min-width: 1100px) and (max-width: 1280px) {
+  .dms-shared-header .dms-interior-nav { gap: 14px; }
+  .dms-shared-header .dms-interior-header__inner { gap: 18px; }
+}
+.dms-shared-header .dms-interior-mobile-menu {
+  max-height: calc(100vh - 80px);
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+}
+body.dms-home-redesign #valores { scroll-margin-top: 90px; }
+body.admin-bar.dms-home-redesign #valores { scroll-margin-top: 128px; }

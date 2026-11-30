@@ -20,6 +20,7 @@ $active_nav  = isset($active_nav) ? $active_nav : '';
       <a href="<?php echo esc_url(dms_redesign_home_url('servicios')); ?>">Servicios</a>
       <a href="<?php echo esc_url(dms_redesign_home_url('soluciones')); ?>">Soluciones</a>
       <a href="<?php echo esc_url(dms_redesign_home_url('productos')); ?>">Productos</a>
+      <a href="<?php echo esc_url(dms_redesign_home_url('valores')); ?>">Nuestros valores</a>
       <a class="<?php echo $active_nav === 'news' ? 'is-active' : ''; ?>" href="<?php echo esc_url($news_url); ?>">Novedades</a>
       <a class="<?php echo $active_nav === 'contact' ? 'is-active' : ''; ?>" href="<?php echo esc_url($contact_url); ?>">Contacto</a>
     </nav>
@@ -41,6 +42,7 @@ $active_nav  = isset($active_nav) ? $active_nav : '';
     <a href="<?php echo esc_url(dms_redesign_home_url('servicios')); ?>">Servicios</a>
     <a href="<?php echo esc_url(dms_redesign_home_url('soluciones')); ?>">Soluciones</a>
     <a href="<?php echo esc_url(dms_redesign_home_url('productos')); ?>">Productos</a>
+    <a href="<?php echo esc_url(dms_redesign_home_url('valores')); ?>">Nuestros valores</a>
     <a class="<?php echo $active_nav === 'news' ? 'is-active' : ''; ?>" href="<?php echo esc_url($news_url); ?>">Novedades</a>
     <a class="<?php echo $active_nav === 'contact' ? 'is-active' : ''; ?>" href="<?php echo esc_url($contact_url); ?>">Contacto</a>
     <a class="<?php echo $active_nav === 'login' ? 'is-active' : ''; ?>" href="<?php echo esc_url($login_url); ?>">Login</a>
