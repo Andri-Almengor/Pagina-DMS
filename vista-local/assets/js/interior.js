@@ -28,6 +28,49 @@
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
 
+  // Shared floating back-to-top control (Home and all interior pages).
+  if (!document.getElementById('dms-back-to-top')) {
+    const backToTop = document.createElement('button');
+    backToTop.id = 'dms-back-to-top';
+    backToTop.className = 'dms-back-to-top';
+    backToTop.type = 'button';
+    backToTop.setAttribute('aria-label', 'Volver arriba');
+    backToTop.title = 'Volver arriba';
+    backToTop.tabIndex = -1;
+    backToTop.setAttribute('aria-hidden', 'true');
+    backToTop.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(backToTop);
+
+    let scheduled = false;
+    let visible = false;
+    const updateBackToTop = () => {
+      scheduled = false;
+      const next = window.scrollY > 360;
+      if (next === visible) return;
+      visible = next;
+      if (!visible && document.activeElement === backToTop) {
+        header?.querySelector('.dms-interior-brand')?.focus({ preventScroll: true });
+      }
+      backToTop.classList.toggle('is-visible', visible);
+      backToTop.tabIndex = visible ? 0 : -1;
+      if (visible) backToTop.removeAttribute('aria-hidden');
+      else backToTop.setAttribute('aria-hidden', 'true');
+    };
+    const scheduleBackToTop = () => {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(updateBackToTop);
+    };
+    backToTop.addEventListener('click', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      header?.querySelector('.dms-interior-brand')?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+    });
+    window.addEventListener('scroll', scheduleBackToTop, { passive: true });
+    window.addEventListener('pageshow', scheduleBackToTop);
+    updateBackToTop();
+  }
+
   // Contact Form 7 can preserve an older field order where the submit button
   // appears before Teléfono/Mensaje. Reorder only the rendered DOM so the
   // WordPress form configuration, mail recipients, AJAX and validation remain
