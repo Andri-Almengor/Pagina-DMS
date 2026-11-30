@@ -2960,3 +2960,13 @@ html.dms-scroll-ready .dms-scroll-item.dms-scroll-shown:not(.dms-scroll-instant)
   #servicios .dms-service-icon { transition: none !important; }
   #servicios .dms-service-card:hover { transform: none; }
 }
+
+/* DMS v22 — tablet artwork: preserve every logo and the original aspect ratio. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  #inicio .hero-slide[data-slide="1"] {
+    padding: 10px 12px 60px;
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+  }
+}

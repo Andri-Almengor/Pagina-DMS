@@ -13,11 +13,13 @@ critical=[
 'dms-redesign-demo/templates/dms-login-demo.php',
 'dms-redesign-demo/assets/images/header-home.webp',
 'dms-redesign-demo/assets/images/clientes-mobile.webp',
+'dms-redesign-demo/assets/images/clientes-tablet.webp',
 'dms-redesign-demo/assets/js/skeleton.js',
 'dms-redesign-demo/assets/css/skeleton.css',
 'vista-local/index.html',
 'vista-local/assets/images/header-home.webp',
 'vista-local/assets/images/clientes-mobile.webp',
+'vista-local/assets/images/clientes-tablet.webp',
 'vista-local/assets/js/main.js',
 'vista-local/assets/css/local-utilities.css',
 ]
@@ -26,7 +28,7 @@ for name in critical:
  p=R/name
  if not p.is_file() or p.stat().st_size==0:errors.append('Falta: '+name)
 html=(R/'vista-local/index.html').read_text(encoding='utf-8')
-for name in ['header-home.webp','clientes-mobile.webp','dms-skeleton','data-hero-dot="1"']:
+for name in ['header-home.webp','clientes-mobile.webp','clientes-tablet.webp','dms-skeleton','data-hero-dot="1"']:
  if name not in html:errors.append('Referencia ausente en HTML: '+name)
 if 'gemini_generated_video' in html or 'dms-cinema' in html:errors.append('Introducción de video antigua sigue activa')
 if 'images/hero-intro-mobile.webp' in html or 'images/hero-intro-desktop.webp' in html:

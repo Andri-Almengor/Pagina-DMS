@@ -98,6 +98,7 @@ $products = [
     </picture>
     <picture class="hero-clients-picture">
       <source media="(max-width: 767px)" srcset="<?php echo esc_url($assets_url); ?>images/clientes-mobile.webp" type="image/webp"/>
+      <source media="(min-width: 768px) and (max-width: 1199px)" srcset="<?php echo esc_url($assets_url); ?>images/clientes-tablet.webp" type="image/webp"/>
       <source srcset="<?php echo esc_url($assets_url); ?>images/clientes-dms.webp" type="image/webp"/>
       <img alt="Nuestros clientes" class="hero-slide" data-slide="1" loading="eager" src="<?php echo esc_url($assets_url); ?>images/clientes-dms.png"/>
     </picture>
