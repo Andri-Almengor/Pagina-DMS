@@ -2714,3 +2714,36 @@ html.dms-interior-reveal-ready .dms-news-hero__intro h1.dms-reveal-item {
     text-align: left !important;
   }
 }
+
+/* DMS v22 — one-shot, top-to-bottom home scroll motion.
+   Only opacity and individual translate are animated: no blur, scale or
+   alternating horizontal offsets; card hover and layout remain independent. */
+html.dms-scroll-ready .dms-scroll-item:not(.dms-scroll-shown) {
+  opacity: 0;
+  translate: 0 22px;
+}
+html.dms-scroll-ready .dms-scroll-item.dms-scroll-shown:not(.dms-scroll-instant) {
+  animation: dmsScrollEnter .82s cubic-bezier(.22, 1, .36, 1) var(--dms-scroll-delay, 0ms) backwards;
+}
+@keyframes dmsScrollEnter {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 767px) {
+  html.dms-scroll-ready .dms-scroll-item:not(.dms-scroll-shown) { translate: 0 14px; }
+  html.dms-scroll-ready .dms-scroll-item.dms-scroll-shown:not(.dms-scroll-instant) {
+    animation-name: dmsScrollEnterMobile;
+    animation-duration: .68s;
+  }
+  @keyframes dmsScrollEnterMobile {
+    from { opacity: 0; translate: 0 14px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.dms-scroll-ready .dms-scroll-item {
+    opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
+  }
+}

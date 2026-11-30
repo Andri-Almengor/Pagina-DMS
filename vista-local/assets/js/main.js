@@ -179,125 +179,175 @@ function initNavigation() {
 }
 
 // ---------- Reveal on scroll ----------
-// Progressive enhancement: content is visible by default. Only after this
-// function starts successfully do we enable the hidden entrance state. This
-// prevents a JS/cache error from leaving the entire Home invisible.
+// Animate independent content blocks once, not their enclosing sections.
 function initReveal() {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sections = [...document.querySelectorAll('main section:not(#inicio)')];
+  const root = document.documentElement;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !('IntersectionObserver' in window)) return;
 
-  // Build reveal groups section-by-section. Instead of fading an entire large
-  // section at once, reveal its meaningful blocks in a gentle local sequence.
   const targets = [];
-
-  sections.forEach(section => {
-    section.classList.add('reveal-section');
-
+  document.querySelectorAll('main section:not(#inicio)').forEach(section => {
     const wrapper = section.firstElementChild;
-    let candidates = [];
-
-    if (wrapper) {
-      // First-level content blocks: headings, narrative rows, carousels, etc.
-      [...wrapper.children].forEach(child => {
-        if (child.matches('.grid')) {
-          candidates.push(...child.children);
-        } else {
-          candidates.push(child);
-        }
+    if (!wrapper) return;
+    const explicit = [...section.querySelectorAll('.reveal-item')];
+    const candidates = new Set(explicit);
+    // Preserve the explicit groups in v22. Include unmarked blocks such as
+    // the contact call-to-action or an empty news state without nesting them.
+    [...wrapper.children].forEach(child => {
+      const blocks = child.matches('.grid') ? [...child.children] : [child];
+      blocks.forEach(block => {
+        if (!block.querySelector('.reveal-item')) candidates.add(block);
       });
-    }
-
-    // Cards nested in grids are intentionally included even when the section
-    // has another outer layout wrapper. Duplicates are removed below.
-    candidates.push(...section.querySelectorAll(
-      '.grid > *, .partner-card, #featured-news-carousel, .industry-display, .industry-nav, .dms-home-contact-cta__inner > *'
-    ));
-
-    candidates = [...new Set(candidates)].filter(el =>
-      el && el !== wrapper && !el.closest('[hidden]')
-    );
-
-    // If a section has no useful children, animate the section itself.
-    if (!candidates.length) candidates = [section];
-
-    candidates.forEach((el, index) => {
-      el.classList.add('reveal-item');
-      // Local stagger per section. Long enough to read as intentional, but
-      // capped so a large grid never feels slow.
-      const delay = Math.min(index * 90, 360);
-      el.style.setProperty('--reveal-delay', `${delay}ms`);
-      targets.push(el);
     });
+    [...candidates].filter(el =>
+      !el.closest('[hidden]') &&
+      ![...candidates].some(parent => parent !== el && parent.contains(el))
+    ).forEach(el => targets.push(el));
   });
 
-  const uniqueTargets = [...new Set(targets)];
-  if (!uniqueTargets.length) return;
+  const items = [...new Set(targets)];
+  if (!items.length) return;
+  const pending = new Set(items);
+  let observer;
+  const show = (el, delay = 0, instant = false) => {
+    if (!pending.delete(el)) return;
+    el.style.setProperty('--dms-scroll-delay', delay + 'ms');
+    el.classList.toggle('dms-scroll-instant', instant);
+    el.classList.add('dms-scroll-shown', 'is-visible');
+    observer?.unobserve(el);
+  };
+  const showAll = () => {
+    items.forEach(el => show(el, 0, true));
+    root.classList.remove('dms-scroll-ready');
+    observer?.disconnect();
+  };
 
-  if (prefersReducedMotion) {
-    uniqueTargets.forEach(el => el.classList.add('is-visible'));
-    return;
+  observer = new IntersectionObserver(entries => {
+    const entering = entries.filter(entry => entry.isIntersecting && pending.has(entry.target))
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top ||
+                     a.boundingClientRect.left - b.boundingClientRect.left);
+    const interval = window.innerWidth < 768 ? 45 : 65;
+    entering.forEach((entry, i) => show(entry.target, Math.min(i * interval, 195)));
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+
+  // Establish observers before hiding anything; no scroll-time layout scans.
+  items.forEach(el => {
+    el.classList.add('dms-scroll-item');
+    if (el.getBoundingClientRect().bottom <= 0) show(el, 0, true);
+    else observer.observe(el);
+  });
+  document.addEventListener('focusin', event => {
+    const item = event.target.closest?.('.dms-scroll-item');
+    if (item) {
+      item.classList.add('dms-scroll-instant');
+      show(item, 0, true);
+    }
+  });
+  const onMotionChange = event => { if (event.matches) showAll(); };
+  if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
+  else motion.addListener?.(onMotionChange);
+  window.addEventListener('pageshow', event => { if (event.persisted) showAll(); });
+  root.classList.add('dms-scroll-ready');
+}
+
+// ---------- Opening hero: image first, then a single typewriter sequence ----------
+function initHeroEntrance() {
+  const root = document.documentElement;
+  const hero = document.getElementById('inicio');
+  const heading = hero?.querySelector('.hero-copy h1');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!heading || motion.matches || document.hidden ||
+      (location.hash && location.hash !== '#inicio') ||
+      hero.getBoundingClientRect().bottom <= 0) return;
+
+  const original = [...heading.childNodes];
+  const originalLabel = heading.getAttribute('aria-label');
+  const fragment = document.createDocumentFragment();
+  let count = 0;
+  // Keep original line breaks, word wrapping and the full heading dimensions.
+  // Only glyph opacity changes, never the text container's width or height.
+  original.forEach(node => {
+    if (node.nodeType !== Node.TEXT_NODE) {
+      fragment.appendChild(node.cloneNode(true));
+      return;
+    }
+    node.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) {
+        fragment.appendChild(document.createTextNode(part));
+        return;
+      }
+      const word = document.createElement('span');
+      word.className = 'dms-hero-word';
+      word.setAttribute('aria-hidden', 'true');
+      Array.from(part).forEach(character => {
+        const letter = document.createElement('span');
+        letter.className = 'dms-hero-letter';
+        letter.textContent = character;
+        letter.style.setProperty('--dms-letter-delay', (340 + count++ * 29) + 'ms');
+        word.appendChild(letter);
+      });
+      fragment.appendChild(word);
+    });
+  });
+  if (!count) return;
+  const accessibleTitle = original.map(node => node.nodeName === 'BR' ? ' ' : node.textContent)
+    .join('').replace(/\s+/g, ' ').trim();
+  const ctaDelay = 340 + (count - 1) * 29 + 220;
+  let started = false;
+  let finished = false;
+  let timer;
+  let fallback;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    clearTimeout(fallback);
+    root.classList.remove('dms-hero-motion', 'dms-hero-started');
+    heading.replaceChildren(...original);
+    if (originalLabel === null) heading.removeAttribute('aria-label');
+    else heading.setAttribute('aria-label', originalLabel);
+    hero.style.removeProperty('--dms-cta-delay');
+    document.removeEventListener('dms:hero-ready', begin);
+    document.removeEventListener('focusin', finish);
+    document.removeEventListener('pointerdown', finish);
+    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('pageshow', onPageShow);
+    if (motion.removeEventListener) motion.removeEventListener('change', onMotion);
+    else motion.removeListener?.(onMotion);
+  };
+  const begin = () => {
+    if (finished || started) return;
+    started = true;
+    root.classList.add('dms-hero-started');
+    timer = window.setTimeout(finish, ctaDelay + 850);
+  };
+  const onVisibility = () => { if (document.hidden) finish(); };
+  const onScroll = () => { if (hero.getBoundingClientRect().bottom < 100) finish(); };
+  const onPageShow = event => { if (event.persisted) finish(); };
+  const onMotion = event => { if (event.matches) finish(); };
+
+  heading.setAttribute('aria-label', accessibleTitle);
+  heading.replaceChildren(fragment);
+  hero.style.setProperty('--dms-cta-delay', ctaDelay + 'ms');
+  root.classList.add('dms-hero-motion');
+  document.addEventListener('focusin', finish);
+  document.addEventListener('pointerdown', finish);
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('pageshow', onPageShow);
+  if (motion.addEventListener) motion.addEventListener('change', onMotion);
+  else motion.addListener?.(onMotion);
+
+  // The skeleton releases the first image before the text starts.
+  // The independent fallback keeps the page usable if that script fails.
+  if (root.classList.contains('dms-skeleton-loading')) {
+    document.addEventListener('dms:hero-ready', begin, { once: true });
+    fallback = window.setTimeout(begin, 3600);
+  } else {
+    requestAnimationFrame(begin);
   }
-
-  // Content is visible by default. Only now that JS is alive do we activate
-  // the entrance state. We deliberately wait two animation frames before
-  // revealing anything so the browser paints the hidden state first; this is
-  // what prevents elements already near the viewport from snapping in.
-  document.documentElement.classList.add('dms-reveal-ready');
-
-  const reveal = el => {
-    if (!el || el.classList.contains('is-visible')) return;
-    el.classList.add('is-visible');
-  };
-
-  const revealInViewport = () => {
-    const trigger = window.innerHeight * 0.88;
-    uniqueTargets.forEach(el => {
-      if (el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= trigger && rect.bottom >= 0) reveal(el);
-    });
-  };
-
-  let observer = null;
-  let raf = 0;
-  const scheduleCheck = () => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      revealInViewport();
-    });
-  };
-
-  const startObservers = () => {
-    if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          reveal(entry.target);
-          observer.unobserve(entry.target);
-        });
-      }, {
-        rootMargin: '0px 0px -12% 0px',
-        threshold: [0.02, 0.08, 0.18]
-      });
-
-      uniqueTargets.forEach(el => observer.observe(el));
-    }
-
-    revealInViewport();
-  };
-
-  window.addEventListener('scroll', scheduleCheck, { passive: true });
-  window.addEventListener('resize', scheduleCheck, { passive: true });
-  window.addEventListener('pageshow', scheduleCheck, { passive: true });
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(startObservers);
-  });
-
-  // Defensive checks for image/font/layout shifts after first paint.
-  window.setTimeout(revealInViewport, 350);
-  window.setTimeout(revealInViewport, 950);
 }
 
 // ---------- Hero carousel: 10 seconds ----------
@@ -409,6 +459,7 @@ function bootDmsHome() {
   // Reveal first so a failure in an unrelated widget can never leave content hidden.
   const initializers = [
     ['reveal', initReveal],
+    ['hero-entrance', initHeroEntrance],
     ['navigation', initNavigation],
     ['hero', initHeroCarousel],
     ['news', initFeaturedNewsCarousel],
@@ -419,8 +470,11 @@ function bootDmsHome() {
       fn();
     } catch (error) {
       console.error(`[DMS] Error inicializando ${name}:`, error);
+      if (name === 'hero-entrance') {
+        document.documentElement.classList.remove('dms-hero-motion', 'dms-hero-started');
+      }
       if (name === 'reveal') {
-        document.documentElement.classList.remove('dms-reveal-ready');
+        document.documentElement.classList.remove('dms-reveal-ready', 'dms-scroll-ready');
         document.querySelectorAll('.reveal-section, .reveal-item').forEach(el => el.classList.add('is-visible'));
       }
     }

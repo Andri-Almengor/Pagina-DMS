@@ -21,15 +21,15 @@ html.dms-skeleton-loading .dms-skeleton{display:block;position:fixed;inset:0;z-i
 .dms-skeleton__visual-grid{display:block;position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,#37404d 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#37404d 50%,transparent 50.5%)}
 @keyframes dmsSkeletonShimmer {to{background-position:-220% 0}}
 /* Skeleton se desvanece sin retrasar los elementos de la interfaz */
-html.dms-skeleton-leaving .dms-skeleton{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
-html.dms-skeleton-loading .dms-shared-header,
-html.dms-skeleton-loading #inicio .hero-intro,
-html.dms-skeleton-loading #inicio .hero-dots--fixed{opacity:0;transform:translateY(14px)}
-html.dms-skeleton-leaving .dms-shared-header,
-html.dms-skeleton-leaving #inicio .hero-intro,
-html.dms-skeleton-leaving #inicio .hero-dots--fixed{opacity:1!important;transform:translateY(0);transition:opacity .62s ease,transform .62s ease}
-html.dms-skeleton-leaving #inicio .hero-intro{transition-delay:.12s}
-html.dms-skeleton-leaving #inicio .hero-dots--fixed{transition-delay:.25s}
+html.dms-skeleton-leaving .dms-skeleton{opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+/* Fallback if the entrance controller is not available. */
+#inicio .hero-intro{animation:none}
+html.dms-skeleton-loading:not(.dms-hero-motion) .dms-shared-header,
+html.dms-skeleton-loading:not(.dms-hero-motion) #inicio .hero-intro,
+html.dms-skeleton-loading:not(.dms-hero-motion) #inicio .hero-dots--fixed{opacity:0}
+html.dms-skeleton-leaving:not(.dms-hero-motion) .dms-shared-header,
+html.dms-skeleton-leaving:not(.dms-hero-motion) #inicio .hero-intro,
+html.dms-skeleton-leaving:not(.dms-hero-motion) #inicio .hero-dots--fixed{opacity:1;transition:opacity .35s ease}
 /* Un <picture> debe tener dimensión propia; el CSS original v22 oculta el segundo slide en móvil */
 .hero-section .hero-carousel-media>picture{position:absolute;inset:0;display:block;pointer-events:none}
 @media(max-width:767px){
@@ -54,4 +54,37 @@ html.dms-skeleton-leaving #inicio .hero-dots--fixed{transition-delay:.25s}
  .dms-skeleton__bar{animation:none}
  html.dms-skeleton-loading .dms-skeleton,html.dms-skeleton-leaving .dms-skeleton{display:none!important}
  html.dms-skeleton-loading .dms-shared-header,html.dms-skeleton-loading #inicio .hero-intro,html.dms-skeleton-loading #inicio .hero-dots--fixed{opacity:1!important;transform:none!important}
+}
+
+/* Opening choreography: image, header, typed headline, CTA, indicators.
+   No entrance classes exist without JS, so normal content stays available. */
+html.dms-hero-motion #inicio .hero-intro{animation:none;opacity:1;transform:none}
+html.dms-hero-motion .dms-hero-word{white-space:nowrap}
+html.dms-hero-motion .dms-hero-letter{opacity:0}
+html.dms-hero-motion .dms-shared-header,
+html.dms-hero-motion #inicio .hero-copy > a,
+html.dms-hero-motion #inicio .hero-dots--fixed{opacity:0}
+html.dms-hero-motion #inicio .hero-scrim{opacity:0}
+html.dms-hero-motion.dms-hero-started #inicio:not(.showing-clients) .hero-scrim{opacity:1;transition:opacity .7s ease}
+html.dms-hero-motion.dms-hero-started .dms-shared-header{
+ animation:dmsHeroFade .62s cubic-bezier(.22,1,.36,1) .13s both
+}
+html.dms-hero-motion.dms-hero-started .dms-hero-letter{
+ animation:dmsHeroGlyph .12s ease-out var(--dms-letter-delay,0ms) both
+}
+html.dms-hero-motion.dms-hero-started #inicio .hero-copy > a{
+ animation:dmsHeroRise .58s cubic-bezier(.22,1,.36,1) var(--dms-cta-delay,2500ms) both
+}
+html.dms-hero-motion.dms-hero-started #inicio .hero-dots--fixed{
+ animation:dmsHeroFade .55s ease calc(var(--dms-cta-delay,2500ms) + 180ms) both
+}
+@keyframes dmsHeroGlyph{from{opacity:0}to{opacity:1}}
+@keyframes dmsHeroFade{from{opacity:0}to{opacity:1}}
+@keyframes dmsHeroRise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+ html.dms-hero-motion .dms-hero-letter,
+ html.dms-hero-motion .dms-shared-header,
+ html.dms-hero-motion #inicio .hero-copy > a,
+ html.dms-hero-motion #inicio .hero-dots--fixed{opacity:1!important;animation:none!important;translate:none!important}
+ html.dms-hero-motion #inicio:not(.showing-clients) .hero-scrim{opacity:1!important;transition:none!important}
 }

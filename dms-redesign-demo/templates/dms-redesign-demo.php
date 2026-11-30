@@ -225,7 +225,7 @@ $products = [
 
 <?php include DMS_REDESIGN_DEMO_DIR . 'templates/partials/dms-shared-footer.php'; ?>
 <script defer src="<?php echo esc_url($assets_url); ?>js/interior.js?v=<?php echo esc_attr(dms_redesign_asset_version('assets/js/interior.js')); ?>"></script>
-<script defer src="<?php echo esc_url($assets_url); ?>js/skeleton.js?v=<?php echo esc_attr(dms_redesign_asset_version('assets/js/cinema.js')); ?>"></script>
+<script defer src="<?php echo esc_url($assets_url); ?>js/skeleton.js?v=<?php echo esc_attr(dms_redesign_asset_version('assets/js/skeleton.js')); ?>"></script>
 <script defer src="<?php echo esc_url($assets_url); ?>js/main.js?v=<?php echo esc_attr(dms_redesign_asset_version('assets/js/main.js')); ?>"></script>
 <?php wp_footer(); ?>
 </body></html>
