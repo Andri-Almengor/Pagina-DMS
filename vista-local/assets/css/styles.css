@@ -2747,3 +2747,49 @@ html.dms-scroll-ready .dms-scroll-item.dms-scroll-shown:not(.dms-scroll-instant)
     animation: none !important;
   }
 }
+
+/* DMS v22 — dark Soluciones section, scoped to this block only. */
+#soluciones {
+  background-color: #282828;
+  color: #f5f5f5;
+}
+#soluciones .dms-solutions-shell > .reveal-item > .text-primary {
+  color: #ff858b;
+}
+#soluciones .dms-solutions-shell > .reveal-item > h2 {
+  color: #ffffff;
+}
+#soluciones .industry-btn {
+  color: #e0e0e0;
+  background-color: transparent;
+}
+#soluciones .industry-btn:hover {
+  background-color: #353535;
+  color: #ffffff;
+}
+#soluciones .industry-btn[aria-pressed="true"] {
+  background-color: #3b3b3b;
+  border-color: #565656;
+  color: #ff9b9f;
+}
+#soluciones .industry-btn[aria-pressed="true"] > .rounded-full {
+  background-color: #ff858b;
+}
+#soluciones .industry-btn:focus-visible {
+  outline: 2px solid #ff858b;
+  outline-offset: 3px;
+}
+#soluciones #industry-display {
+  background-color: #323232;
+  border: 1px solid #494949;
+}
+#soluciones #ind-tag {
+  color: #ff9b9f;
+  background-color: #482f32;
+}
+#soluciones #ind-title {
+  color: #ffffff;
+}
+#soluciones #ind-desc {
+  color: #dedede;
+}
